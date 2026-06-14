@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><i class="fas fa-chart-pie"></i> Impact Analytics</h2>
+<div class="stats-grid">
+    <div class="card stat-card">
+        <i class="fas fa-users fa-2x"></i>
+        <div class="big-number">{{ stats.total_volunteers }}</div>
+        <p>Volunteers Registered</p>
+    </div>
+    <div class="card stat-card">
+        <i class="fas fa-calendar-check fa-2x"></i>
+        <div class="big-number">{{ stats.total_campaigns }}</div>
+        <p>Campaigns Created</p>
+    </div>
+    <div class="card stat-card">
+        <i class="fas fa-percent fa-2x"></i>
+        <div class="big-number">{{ stats.avg_match_score }}%</div>
+        <p>Average Match Score</p>
+    </div>
+</div>
+<div class="card">
+    <h3><i class="fas fa-trophy"></i> Top Matched Campaigns</h3>
+    {% if stats.top_campaigns %}
+        <ul>
+            {% for c in stats.top_campaigns %}
+                <li><strong>{{ c.title }}</strong> – {{ c.match_count }} volunteer matches</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No matches yet. Start by adding volunteers and campaigns.</p>
+    {% endif %}
+</div>
+{% endblock %}

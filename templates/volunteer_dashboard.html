@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-header">
+    <h2><i class="fas fa-user-circle"></i> Welcome, {{ volunteer.name }}!</h2>
+    <p><i class="fas fa-code"></i> {{ volunteer.skills }} | <i class="fas fa-heart"></i> {{ volunteer.interests }}</p>
+    <p><i class="fas fa-id-card"></i> Your ID: {{ volunteer.id }}</p>
+</div>
+
+<h3><i class="fas fa-gem"></i> Personalized Campaigns</h3>
+<div class="stats-grid">
+    {% if matches %}
+        {% for match in matches %}
+        <div class="card stat-card">
+            <h4>{{ match.title }}</h4>
+            <p>{{ match.description[:80] }}...</p>
+            <p><i class="fas fa-map-marker-alt"></i> {{ match.location }} | {{ match.date }}</p>
+            <div class="big-number" style="font-size: 1.8rem;">{{ "%.0f"|format(match.match_score * 100) }}%</div>
+            <span class="score-badge">Recommended</span>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="card">No campaigns match your profile yet. Stay tuned!</div>
+    {% endif %}
+</div>
+{% endblock %}

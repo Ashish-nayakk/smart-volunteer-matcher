@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h1>Create Impact, Together</h1>
+    <p>Join NayePankh Foundation and let our smart matching system find the perfect volunteer opportunities for you.</p>
+</div>
+
+<div class="card">
+    <h2><i class="fas fa-hands-helping"></i> Become a Volunteer</h2>
+    <form method="POST" action="/register_volunteer">
+        <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" name="name" placeholder="e.g., Riya Sharma" required>
+        </div>
+        <div class="form-group">
+            <label>Skills (comma separated)</label>
+            <input type="text" name="skills" placeholder="teaching, coding, fundraising">
+        </div>
+        <div class="form-group">
+            <label>Interests (comma separated)</label>
+            <input type="text" name="interests" placeholder="education, environment, health">
+        </div>
+        <div class="form-group">
+            <label>Location (City)</label>
+            <input type="text" name="location" placeholder="e.g., Delhi, Mumbai" required>
+        </div>
+        <div class="form-group">
+            <label>Availability</label>
+            <select name="availability">
+                <option value="weekend">Weekends only</option>
+                <option value="weekday">Weekdays only</option>
+                <option value="anytime">Anytime</option>
+            </select>
+        </div>
+        <button type="submit"><i class="fas fa-paper-plane"></i> Register & Get ID</button>
+    </form>
+</div>
+{% endblock %}

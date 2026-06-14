@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><i class="fas fa-handshake"></i> Find Your Best Match</h2>
+<div class="card">
+    <form method="POST" action="/matches">
+        <div class="form-group">
+            <label>Your Volunteer ID:</label>
+            <input type="number" name="volunteer_id" placeholder="e.g., 1" required>
+        </div>
+        <button type="submit"><i class="fas fa-magic"></i> Show Matches</button>
+    </form>
+</div>
+
+{% if matches is not none %}
+    {% if volunteer %}
+        <div class="dashboard-header" style="background: linear-gradient(135deg, var(--secondary), var(--accent));">
+            <h2>Hello, {{ volunteer.name }} 👋</h2>
+            <p><strong>Skills:</strong> {{ volunteer.skills }} | <strong>Interests:</strong> {{ volunteer.interests }}</p>
+        </div>
+    {% endif %}
+    
+    {% if matches %}
+        <h3>Top Recommended Campaigns</h3>
+        <ul class="matches-list">
+            {% for match in matches %}
+                <li class="match-card">
+                    <strong><i class="fas fa-bullhorn"></i> {{ match.title }}</strong><br>
+                    {{ match.description }}<br>
+                    <i class="fas fa-map-marker-alt"></i> {{ match.location }} &nbsp;|&nbsp;
+                    <i class="fas fa-calendar-alt"></i> {{ match.date }}<br>
+                    <span class="score-badge"><i class="fas fa-chart-simple"></i> {{ "%.0f"|format(match.match_score * 100) }}% match</span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="alert alert-error">No strong matches found. Try updating your profile or check back later.</div>
+    {% endif %}
+{% endif %}
+{% endblock %}
